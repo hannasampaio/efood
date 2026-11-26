@@ -1,46 +1,84 @@
-# Getting Started with Create React App
+# 🍽️ efood
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend de uma plataforma de delivery de comida: o utilizador escolhe um restaurante, adiciona pratos ao carrinho e conclui a encomenda com morada de entrega e pagamento, tudo integrado com uma API REST.
 
-## Available Scripts
+🔗 **Demo:** [efood-hs.vercel.app](https://efood-hs.vercel.app)
 
-In the project directory, you can run:
+![Página inicial do efood](screenshots/home.png)
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 📸 Ecrãs
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Restaurante e menu | Detalhe do prato |
+|---|---|
+| ![Página do restaurante](screenshots/restaurante.png) | ![Modal do prato](screenshots/modal-prato.png) |
 
-### `npm test`
+| Carrinho | Checkout — entrega |
+|---|---|
+| ![Carrinho lateral](screenshots/carrinho.png) | ![Formulário de entrega](screenshots/checkout-entrega.png) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ✨ Funcionalidades
 
-### `npm run build`
+- Listagem de restaurantes obtida a partir de uma API REST
+- Página de cada restaurante com o respetivo menu de pratos
+- Modal com os detalhes do prato e botão para adicionar ao carrinho
+- Carrinho lateral: adicionar e remover pratos, com cálculo do total
+- Checkout em duas etapas (morada de entrega → pagamento)
+- Validação dos formulários com Formik + Yup e máscaras nos campos (código postal, cartão)
+- Envio da encomenda para a API e ecrã de confirmação com o número do pedido
+- Loaders durante o carregamento dos dados
+- Layout responsivo
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠️ Tecnologias
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Área | Tecnologia |
+|---|---|
+| Base | React 18 + TypeScript |
+| Estado global | Redux Toolkit |
+| Pedidos à API | RTK Query |
+| Rotas | React Router |
+| Formulários | Formik + Yup, react-input-mask |
+| Estilos | Styled Components |
+| Deploy | Vercel |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📁 Estrutura
 
-### `npm run eject`
+```
+src/
+├── Components/   # Componentes reutilizáveis (Header, Cart, Checkout, Payment, Modal…)
+├── pages/        # Home e RestaurantPage
+├── services/     # Configuração da API com RTK Query
+├── store/        # Store Redux e slice do carrinho
+├── utils/        # Funções auxiliares (ex.: cálculo do total)
+└── routes.tsx    # Definição das rotas
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 🔌 API
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Os dados vêm da API `https://api-ebac.vercel.app/api/efood`:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+| Método | Endpoint | Utilização |
+|---|---|---|
+| GET | `/restaurantes` | Lista de restaurantes |
+| GET | `/restaurantes/:id` | Restaurante e respetivo menu |
+| POST | `/checkout` | Envio da encomenda |
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## ▶️ Como executar
 
-## Learn More
+```bash
+git clone https://github.com/hannasampaio/efood.git
+cd efood
+npm install
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+A aplicação abre em `http://localhost:3000`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📚 Contexto
+
+Projeto desenvolvido no âmbito da formação **Full Stack Java da EBAC**.
+
+---
+
+Desenvolvido por **Hanna Sampaio** · [LinkedIn](https://www.linkedin.com/in/hannasampaio7/) · [GitHub](https://github.com/hannasampaio)
